@@ -34,6 +34,8 @@ export type {
   RuntimeSnapshot,
   StartApplicationRunResult,
 } from './application.js'
+export {CredentialStoreError} from './credentials/store.js'
+export type {CredentialStore, CredentialStoreErrorCode} from './credentials/store.js'
 export {attachDiagnosticLogger, DiagnosticCapture, DiagnosticEventBus, DiagnosticLevel} from './diagnostics/index.js'
 export type {
   DiagnosticContext,
