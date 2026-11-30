@@ -2,9 +2,9 @@
 status: accepted
 proposed-date: 2026-11-30
 decision-date: 2026-11-30
-implementation-status: in-progress
-implementation-completed-date: null
-implementation-commits: []
+implementation-status: completed
+implementation-completed-date: 2026-11-30
+implementation-commits: [cb7e26e4d4a0166c9d686974408f4b71201cae72]
 superseded-by: []
 ---
 # Shared host credential contract
@@ -39,7 +39,7 @@ Shipping the unqualified sidecar is rejected. Reimplementing the contract separa
 
 ## Implementation and Confirmation
 
-Test public exports and sanitized lifecycle failures without an OS store or real credentials.
+On M6 the TypeScript build, header/lint checks and both focused public-contract tests passed. No native store was accessed.
 
 ## Follow-up Work
 
