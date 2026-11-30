@@ -221,6 +221,10 @@ and clears selected session, journal, log and Project database storage under
 operator-maintained exclusion; it never runs as an online GUI endpoint. See
 [offline reset](session-storage.md#clear-test-storage-offline).
 
+The optional [host credential store](credential-store.md) is separate from
+Session persistence and tool registration. It is selected by embedding hosts,
+not by a model, renderer, or workspace settings.
+
 ## Configuration and context
 
 Workspace settings are merged from discovered `.orbit/settings.json` files and

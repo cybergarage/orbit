@@ -477,3 +477,5 @@ run-local automatic tool attachment and live binding boundary.
 
 [Registered-pair live Project search](2026-11-20-registered-pair-project-search.md)
 records the trusted same-process resolver and the limits of the search-only change.
+
+[Shared host credential storage](2026-11-30-host-credential-store.md) records the reusable host-only contract and first native adapter.
