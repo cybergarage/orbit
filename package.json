@@ -74,6 +74,7 @@
     "native/apple-foundation-models/main.swift",
     "bin/test-apple-foundation-models.mjs",
     "native/apple-project-memory/main.swift",
+    "native/apple-credential-store/main.swift",
     "bin/test-apple-project-memory.mjs",
     "bin/test-apple-memory-protocol.mjs"
   ],
