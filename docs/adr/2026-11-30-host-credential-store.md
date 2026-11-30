@@ -2,9 +2,9 @@
 status: accepted
 proposed-date: 2026-11-30
 decision-date: 2026-11-30
-implementation-status: in-progress
+implementation-status: partial
 implementation-completed-date: null
-implementation-commits: []
+implementation-commits: [593982936ddb51c6b7be539d376c9b93983b3623]
 superseded-by: []
 ---
 # Shared host credential storage
@@ -39,7 +39,7 @@ Per-app implementations duplicate OS-specific behavior. An Electron-only wrapper
 
 ## Implementation and Confirmation
 
-Prove the portable bridge with synthetic values and compile the native helper. Qualify signed app entitlements, runtime lock behavior and access group isolation with a dedicated test profile before enabling a real connection.
+The first implementation includes the contract, native helper, packaging source, and synthetic process-bridge tests. On M6 the native helper compiled and rejected invalid input before Keychain access. Signed-app entitlements, actual Keychain round trips, runtime lock behavior, and access-group isolation remain unqualified; validate them with a dedicated test profile before enabling a real connection.
 
 ## Follow-up Work
 
