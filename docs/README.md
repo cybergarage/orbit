@@ -24,6 +24,7 @@ as a product contract.
   [Input budgets and compaction](context-compaction.md).
 
 - Load portable local packages with [Agent Plugins](plugins.md).
+- Use the [host credential-store contract](credential-store.md) in embedding applications.
 
 ## Document types
 
