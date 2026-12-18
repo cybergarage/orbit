@@ -21,6 +21,25 @@ the selected artwork and the original Japanese wording.
 your application supplies channel integrations, scheduling, memory policy,
 authentication and notification delivery. See [capabilities and boundaries](docs/building-agents.md).
 
+## Kindle editions
+
+*AI Agent Design and Implementation* uses Orbit to explain how LLM-based agents work, drawing on research, standards, and open-source implementations.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://www.amazon.com/dp/B0HPZ8HP32"><img src="docs/images/books/ai-agent-design-en.png" alt="Cover of AI Agent Design and Implementation, English edition" width="280"></a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://www.amazon.co.jp/dp/B0HPZ4YRJS"><img src="docs/images/books/ai-agent-design-ja.png" alt="Cover of AI Agent Design and Implementation, Japanese edition" width="280"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><strong>AI Agent Design and Implementation</strong><br><a href="https://www.amazon.com/dp/B0HPZ8HP32">View the English edition on Amazon.com</a></td>
+    <td align="center"><strong>AIエージェントの設計と実装</strong><br><a href="https://www.amazon.co.jp/dp/B0HPZ4YRJS">View the Japanese edition on Amazon.co.jp</a></td>
+  </tr>
+</table>
+
 ## Install
 
 Requires Node.js **20.19 or newer** and npm. The library uses native ESM and runs
