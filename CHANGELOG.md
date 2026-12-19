@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Default to GPT-6 Luna when OpenAI is selected without a model. Use
+  non-reasoning Chat Completions mode for Luna function calling. Explicit
+  selections, existing sessions, and non-OpenAI defaults are unchanged.
+
 ## 0.9.4-next.3 — Prerelease candidate
 
 - Export `inspectRestartCommandResult` to distinguish a matched restart

@@ -50,7 +50,7 @@ export class ModelRegistry {
 }
 
 const ANTHROPIC_DEFAULT_MODEL = 'claude-opus-4-6'
-const OPENAI_DEFAULT_MODEL = 'gpt-4o'
+const OPENAI_DEFAULT_MODEL = 'gpt-6-luna'
 
 export const DEFAULT_MODELS: Partial<Record<ProviderName, string>> = {
   anthropic: ANTHROPIC_DEFAULT_MODEL,

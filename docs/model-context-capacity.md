@@ -86,7 +86,7 @@ now exposes its configured context and lets prepared values take precedence.
 ## OpenAI catalog
 
 The Models API does not expose context/output capacity. Orbit includes an exact-ID
-catalog, verified against official specifications on 2026-09-25:
+catalog, verified against official specifications (GPT-6 Luna added 2026-12-19):
 
 | Model IDs                                          | Shared window | Maximum output | Official specification                                                   |
 | -------------------------------------------------- | ------------: | -------------: | ------------------------------------------------------------------------ |
@@ -96,6 +96,7 @@ catalog, verified against official specifications on 2026-09-25:
 | `gpt-5-mini`                                       |       400,000 |        128,000 | [GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini)   |
 | `gpt-5.2`                                          |       400,000 |        128,000 | [GPT-5.2](https://developers.openai.com/api/docs/models/gpt-5.2)         |
 | `gpt-5.4`                                          |     1,050,000 |        128,000 | [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4)         |
+| `gpt-6-luna`                                       |     1,050,000 |        128,000 | [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)     |
 
 Other IDs, including unlisted snapshots, fine-tunes, and similarly named models,
 remain unknown and require explicit configuration. The catalog describes

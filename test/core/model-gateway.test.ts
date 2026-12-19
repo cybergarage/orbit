@@ -35,6 +35,7 @@ describe('Provider transport', () => {
         new AbortController().signal,
       )
       expect(request).include({max_completion_tokens: 1024, model: 'gpt-4o', stream: false})
+      expect(request).not.to.have.property('reasoning_effort')
       expect(JSON.stringify(request)).not.contain('fake-test').and.not.contain('untrusted')
       for (const [route, body] of [
         ['chat', {}],
@@ -49,6 +50,25 @@ describe('Provider transport', () => {
 
         expect(rejected).equal(true)
       }
+    })
+
+    it('keeps GPT-6 Luna tool calls in non-reasoning Chat Completions mode', async () => {
+      const requests: unknown[] = []
+      const openai = {
+        chat: {
+          completions: {
+            async create(body: unknown) {
+              requests.push(body)
+              return {id: 'response'}
+            },
+          },
+        },
+      } as unknown as ModelGatewayOptions['openai']
+      const gateway = new ModelGateway(configured, {model: 'gpt-6-luna', provider: 'openai'}, {openai})
+      const tools = [{function: {name: 'read'}, type: 'function'}]
+      await gateway.request('openai-chat', {messages: [], reasoning_effort: 'high', stream: true, tools},
+        new AbortController().signal)
+      expect(requests[0]).to.deep.include({model: 'gpt-6-luna', reasoning_effort: 'none', stream: false, tools})
     })
 
     it('uses Claude Messages and metadata routes, and sanitizes provider failures', async () => {

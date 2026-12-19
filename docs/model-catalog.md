@@ -34,6 +34,9 @@ compatibility is documented. This table never manufactures availability.
 See official [GPT-4.1](https://developers.openai.com/api/docs/models/gpt-4.1)
 and [GPT-5.4](https://developers.openai.com/api/docs/models/gpt-5.4) endpoint/feature
 specifications and the existing model-capacity guide for maintained model sources.
+[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) is supported
+through Chat Completions with `reasoning_effort: none`, which Orbit sets automatically
+so function calls remain available. This is not a Responses API integration.
 Claude discovery requests the documented 2026-10-21 model metadata and requires an
 active model record. The [Claude model contract](https://platform.claude.com/docs/en/models/overview)
 states current models support text output and tool use. Retired, deprecated and

@@ -23,7 +23,7 @@ asynchronous loaders use this condition and continue searching ancestors.
 ```json
 {
   "provider": "openai",
-  "model": "gpt-4o",
+  "model": "gpt-6-luna",
   "tools": {
     "profile": "coding",
     "exclude": [],
@@ -57,7 +57,11 @@ asynchronous loaders use this condition and continue searching ancestors.
 ## Top-level fields
 
 - `provider`: LLM provider. Built-in values are `anthropic`, `apple`, `ollama`, and `openai`. See [Apple Foundation Models](apple-foundation-models.md) for its optional helper and text-only restrictions.
-- `model`: Model name.
+- `model`: Model name. When OpenAI is selected and the model is omitted, Orbit uses
+  `gpt-6-luna`. Explicit model settings and saved session choices are not migrated.
+  If you pinned a GPT-4o model listed in the
+  [OpenAI API deprecation schedule](https://developers.openai.com/api/docs/deprecations#upcoming-deprecations),
+  choose a supported replacement explicitly before January 14, 2027.
 - `providers`: Provider-specific connection settings.
 - `mcp`: MCP server settings.
 - `tools`: Built-in coding-tool profile and per-tool additions or exclusions.

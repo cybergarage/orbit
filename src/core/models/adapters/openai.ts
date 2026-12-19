@@ -33,7 +33,7 @@ import {metadataRecord} from '../context-capacity.js'
 import {emitModelFailure, emitModelRequest, emitModelResponse} from '../diagnostics.js'
 import {freezeModelRequest} from '../prepared.js'
 import {redactProviderAuthenticationError} from '../provider-errors.js'
-import {supportsOpenAIChatTools} from './openai-capabilities.js'
+import {openAIChatReasoningOptions, supportsOpenAIChatTools} from './openai-capabilities.js'
 import {openAIContextInfo} from './openai-context.js'
 import {nativeCapabilityRoute} from './provider-capabilities.js'
 import {getToolCalls, getToolResult, stringifyToolResult} from './tools.js'
@@ -96,6 +96,7 @@ export class OpenAIAgent implements Model {
       {
         messages: messages.map((message) => toOpenAIMessage(message)),
         model: this.model,
+        ...openAIChatReasoningOptions(this.model),
         // Provider wire field.
         // eslint-disable-next-line camelcase
         ...(options?.responseFormat === 'json' ? {response_format: {type: 'json_object' as const}} : {}),

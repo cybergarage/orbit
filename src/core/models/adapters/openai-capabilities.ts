@@ -16,7 +16,16 @@ const toolModels = new Set([
   'gpt-5-mini',
   'gpt-5.2',
   'gpt-5.4',
+  'gpt-6-luna',
 ])
+// GPT-6 Luna defaults to medium, which does not allow function calling on
+// Chat Completions. Keep the legacy, non-reasoning mode for this adapter.
+export function openAIChatReasoningOptions(model: string): {reasoning_effort?: 'none'} {
+  // Provider wire field.
+  // eslint-disable-next-line camelcase
+  return model === 'gpt-6-luna' ? {reasoning_effort: 'none'} : {}
+}
+
 export function supportsOpenAIChatTools(model: string): boolean {
   return toolModels.has(model)
 }
