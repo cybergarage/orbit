@@ -172,6 +172,7 @@ describe('model context capacity', () => {
       ['gpt-4.1', 1_047_576, 32_768],
       ['gpt-5.2', 400_000, 128_000],
       ['gpt-5.4', 1_050_000, 128_000],
+      ['gpt-6-luna', 1_050_000, 128_000],
     ] as const) {
       const model = new OpenAIAgent(id, createProvider('openai'), {client: {} as never})
       const info = await model.getContextInfo()

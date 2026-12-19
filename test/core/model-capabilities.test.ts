@@ -444,7 +444,7 @@ describe('Runtime model capabilities', () => {
   })
 
   it('uses the native OpenAI exact-ID catalog without constructing a credentialed client or probing', async () => {
-    for (const id of ['gpt-4o', 'gpt-4.1', 'gpt-5.4']) {
+    for (const id of ['gpt-4o', 'gpt-4.1', 'gpt-5.4', 'gpt-6-luna']) {
       expect(await resolveModelCapabilities(new OpenAIAgent(id, createProvider('openai')))).deep.equals({
         model: id,
         provider: 'openai',

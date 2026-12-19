@@ -11,6 +11,7 @@ import type {WorkspaceSettings} from './settings.js'
 
 import {modelCredential} from './model-catalog.js'
 import {createAnthropicOptions} from './models/adapters/anthropic.js'
+import {openAIChatReasoningOptions} from './models/adapters/openai-capabilities.js'
 import {createOpenAIOptions} from './models/adapters/openai.js'
 import {createProvider} from './models/provider.js'
 import {modelSelectionSchema} from './session/model-selection.js'
@@ -58,6 +59,7 @@ export class ModelGateway {
           max_completion_tokens: 1024,
           messages: input.messages,
           model: this.selection.model,
+          ...openAIChatReasoningOptions(this.selection.model),
           stream: false,
           tools: input.tools,
           ...((input.response_format as {type?: string})?.type === 'json_object'

@@ -7,7 +7,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import {Agent, createProvider, Message, MessageType, ToolProfile} from '../../src/core/index.js'
+import {Agent, createProvider, getModel, Message, MessageType, ToolProfile} from '../../src/core/index.js'
 import {OllamaAgent, selectOllamaModel} from '../../src/core/models/adapters/ollama.js'
 import {OpenAIAgent} from '../../src/core/models/adapters/openai.js'
 
@@ -25,7 +25,14 @@ describe('model tool integration', () => {
 
   for (const injected of [false, true]) {
     it(`runs an OpenAI function call through the ${injected ? 'injected workspace executor' : 'default built-in'}`, async () => {
-      const requests: Array<{messages: Array<Record<string, unknown>>}> = []
+      const selected = getModel('openai').getModel()
+      expect(selected).equals('gpt-6-luna')
+      expect(getModel('openai', 'gpt-4o').getModel()).equals('gpt-4o')
+      const requests: Array<{
+        messages: Array<Record<string, unknown>>
+        model: string
+        reasoning_effort?: string
+      }> = []
       const responses = [
         {
           choices: [
@@ -46,7 +53,7 @@ describe('model tool integration', () => {
             },
           ],
           id: 'chatcmpl-tool',
-          model: 'gpt-test',
+          model: selected,
         },
         {
           choices: [
@@ -56,20 +63,20 @@ describe('model tool integration', () => {
             },
           ],
           id: 'chatcmpl-final',
-          model: 'gpt-test',
+          model: selected,
         },
       ]
       const client = {
         chat: {
           completions: {
             async create(request: unknown) {
-              requests.push(request as {messages: Array<Record<string, unknown>>})
+              requests.push(request as (typeof requests)[number])
               return responses.shift()
             },
           },
         },
       }
-      const model = new OpenAIAgent('gpt-test', createProvider('openai'), {client: client as never})
+      const model = new OpenAIAgent(selected, createProvider('openai'), {client: client as never})
       const agent = new Agent({
         cwd: root,
         deps: {createModel: () => model},
@@ -94,6 +101,10 @@ describe('model tool integration', () => {
 
         expect(response.content).to.equal('done')
         expect(requests).to.have.length(2)
+        for (const request of requests) {
+          expect(request).to.include({model: 'gpt-6-luna', reasoning_effort: 'none'})
+        }
+
         const assistantMessage = requests[1].messages.find((message) => Array.isArray(message.tool_calls))
         const toolMessage = requests[1].messages.find((message) => message.role === 'tool')
         expect(assistantMessage?.tool_calls).to.deep.equal([
@@ -113,6 +124,11 @@ describe('model tool integration', () => {
       }
     })
   }
+
+  it('does not send Luna-only reasoning options for another OpenAI model', () => {
+    const {request} = new OpenAIAgent('gpt-4o', createProvider('openai')).prepare([])
+    expect(request).not.to.have.property('reasoning_effort')
+  })
 
   it('preserves OpenAI refusal output instead of returning an empty response', async () => {
     const client = {

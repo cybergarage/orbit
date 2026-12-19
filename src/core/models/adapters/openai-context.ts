@@ -19,6 +19,7 @@ const limits: Readonly<Record<string, readonly [number, number]>> = {
   'gpt-5-mini': [400_000, 128_000],
   'gpt-5.2': [400_000, 128_000],
   'gpt-5.4': [1_050_000, 128_000],
+  'gpt-6-luna': [1_050_000, 128_000],
 }
 
 export function openAIContextInfo(model: string, runtimeContextWindow: null | number): ModelContextInfo {

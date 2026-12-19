@@ -191,6 +191,11 @@ describe('runExecCommand', () => {
     ])
   })
 
+  it('defaults to GPT-6 Luna only when OpenAI has no explicit model', () => {
+    expect(resolveAgentOptions({provider: 'openai'}).model).equals('gpt-6-luna')
+    expect(resolveAgentOptions({}, {model: 'gpt-4o', provider: 'openai'}).model).equals('gpt-4o')
+  })
+
   it('keeps CLI provider and model ahead of workspace settings', () => {
     expect(
       resolveAgentOptions({model: 'cli-model', provider: 'openai'}, {model: 'workspace-model', provider: 'ollama'}),
